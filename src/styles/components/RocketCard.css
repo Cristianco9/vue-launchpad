@@ -1,0 +1,156 @@
+/* src/styles/components/RocketCard.css */
+.rocket-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.rocket-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 48px rgba(79, 195, 247, 0.1), 0 0 0 1px var(--border-glow);
+}
+
+.rocket-image {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.rocket-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.rocket-card:hover .rocket-image img {
+    transform: scale(1.05);
+}
+
+.rocket-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    background: var(--surface-2);
+    opacity: 0.4;
+}
+
+.rocket-image-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: linear-gradient(transparent, var(--surface));
+}
+
+.rocket-body {
+    padding: 20px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.rocket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.rocket-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.05em;
+}
+
+.rocket-status {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+.rocket-status.active {
+    color: var(--success);
+    background: #00E67611;
+    border: 1px solid var(--success);
+}
+
+.rocket-status.retired {
+    color: var(--text-dim);
+    background: transparent;
+    border: 1px solid var(--border);
+}
+
+.rocket-description {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+}
+
+.rocket-specs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 16px;
+    background: var(--surface-2);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.spec {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+    text-align: center;
+}
+
+.spec-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    letter-spacing: 0.12em;
+}
+
+.spec-value {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--blue);
+}
+
+.rocket-cost {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--orange-dim);
+    border: 1px solid var(--orange);
+    border-radius: 8px;
+}
+
+.cost-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+}
+
+.cost-value {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--orange);
+    text-shadow: 0 0 12px var(--orange-glow);
+}
