@@ -1,0 +1,65 @@
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid;
+}
+
+.badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.badge--success {
+    color: var(--success);
+    border-color: var(--success);
+    background: #00E67611;
+}
+
+.badge--success .badge-dot {
+    background: var(--success);
+    box-shadow: 0 0 6px var(--success);
+}
+
+.badge--failed {
+    color: var(--danger);
+    border-color: var(--danger);
+    background: #FF174411;
+}
+
+.badge--failed .badge-dot {
+    background: var(--danger);
+    box-shadow: 0 0 6px var(--danger);
+}
+
+.badge--unknown {
+    color: var(--text-dim);
+    border-color: var(--border);
+    background: transparent;
+}
+
+.badge--unknown .badge-dot {
+    background: var(--text-dim);
+}
+
+@keyframes pulse-dot {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(0.8);
+    }
+}
