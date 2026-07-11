@@ -61,6 +61,11 @@ export default function useLaunches() {
         // Filter by name
         if (searchQuery.value.trim()) {
             const query = searchQuery.value.toLowerCase();
+            result = result.filter(l => l.name.toLowerCase().include(query));
+        }
+
+        if (filterSuccess.value !== 'all') {
+            const success = filterSuccess.value === 'true';
             result = result.filter(l => l.success === success);
         }
 
