@@ -25,7 +25,7 @@ defineProps({
         <div class="launch-patch">
             <img 
                 v-if="launch.links?.patch?.small"
-                :src="launch.patch.small"
+                :src="launch.links.patch.small"
                 :alt="launch.name"
             />
             <div v-else class="launch-patch-placeholder">🚀</div>
