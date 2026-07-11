@@ -60,7 +60,7 @@ onMounted(async () => {
                     <h2 class="section-title">MISSION BRIEFING</h2>
                     <p class="detail-text">{{ launch.details }}</p>
                 </section>
-                <section class="details-section">
+                <section class="detail-section">
                     <h2 class="section-title">TELEMETRY</h2>
                     <div class="telemetry-grid">
                         <div class="telemetry-item">
