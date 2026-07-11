@@ -14,7 +14,7 @@ defineProps({
         <div class="rocket-image">
             <img
                 v-if="rocket.flickr_images?.[0]"
-                :src="rocket.flickr_image[0]"
+                :src="rocket.flickr_images[0]"
                 :alt="rocket.name"
             />
             <div v-else class="rocket-image-placeholder">🚀</div>
@@ -63,7 +63,7 @@ defineProps({
             <div class="rocket-cost" v-if="rocket.cost_per_launch">
                 <span class="cost-label">COST PER LAUNCH</span>
                 <span class="cost-value">
-                    ${{ rocket.cost_per_launch.toLocalString() }}
+                    ${{ rocket.cost_per_launch.toLocaleString() }}
                 </span>
             </div>
         </div>
