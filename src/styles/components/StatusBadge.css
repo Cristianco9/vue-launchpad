@@ -15,7 +15,12 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
+    flex-shrink: 0;
     animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.badge-text {
+    line-height: 1;
 }
 
 .badge--success {
