@@ -31,11 +31,11 @@ export default function useRockets() {
     }
 
     function formatMass(rocket) {
-        return `${(rocket.mass?.kg ?? 0).toLocalString()} kg`;
+        return `${(rocket.mass?.kg ?? 0).toLocaleString()} kg`;
     }
 
     function formatThrust(rocket) {
-        return `${(rocket.engines?.thrust_sea_level?.kN ?? 0).toLocalString()} kN`;
+        return `${(rocket.engines?.thrust_sea_level?.kN ?? 0).toLocaleString()} kN`;
     }
 
     onMounted(fetchRockets);
