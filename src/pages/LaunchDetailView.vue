@@ -37,8 +37,8 @@ onMounted(async () => {
             <div class="details-hero">
                 <div class="detail-patch">
                     <img
-                        v-if="launch?.patch?.large"
-                        :src="launch.patch.large" 
+                        v-if="launch?.links?.patch?.large"
+                        :src="launch.links.patch.large"
                         :alt="launch.name"
                     />
                     <div v-else class="patch-placeholder">🚀</div>
@@ -89,7 +89,7 @@ onMounted(async () => {
                             <span class="t-value">
                                 {{ 
                                     launch.static_fire_date_utc 
-                                    ? formatDate(launch,static_fire_date_utc)
+                                    ? formatDate(launch.static_fire_date_utc)
                                     : 'N/A'
                                 }}
                             </span>
@@ -115,7 +115,7 @@ onMounted(async () => {
                         <a 
                             v-if="launch.links.webcast"
                             :href="launch.links.webcast"
-                            target="_black"
+                            target="_blank"
                             class="detail-link"
                         >
                             ▶ WEBCAST
@@ -123,7 +123,7 @@ onMounted(async () => {
                         <a 
                             v-if="launch.links.wikipedia"
                             :href="launch.links.wikipedia"
-                            target="_black"
+                            target="_blank"
                             class="detail-link"
                         >
                             ⊕ WIKIPEDIA
@@ -131,7 +131,7 @@ onMounted(async () => {
                         <a 
                             v-if="launch.links.presskit"
                             :href="launch.links.presskit"
-                            target="_black"
+                            target="_blank"
                             class="detail-link"
                         >
                             ⊡ PRESS KIT
