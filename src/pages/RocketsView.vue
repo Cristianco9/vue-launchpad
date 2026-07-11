@@ -9,7 +9,7 @@ const { rockets, isLoading, error } = useRockets();
 <template>
     <div class="rockets">
         <div class="rockets-header">
-            <p class="section-label">// VEHICLE REGISTRY</p>
+            <p class="section-label">VEHICLE REGISTRY</p>
             <h2 class="page-title">ROCKETS</h2>
         </div>
         <div v-if="isLoading" class="rockets-grid">
