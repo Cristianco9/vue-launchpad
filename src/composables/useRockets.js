@@ -1,11 +1,11 @@
+// src/composables/useRockets.js
 import { ref, onMounted } from "vue";
+import rocketsList from "../data/rockets.js";
 
-const BASE_URL = 'https://api.spacexdata.com/v4';
-
-const rockets   = ref([]);
+const rockets = ref([]);
 const isLoading = ref(false);
-const error     = ref(null);
-const fetched   = ref(false);
+const error = ref(null);
+const fetched = ref(false);
 
 export default function useRockets() {
 
@@ -15,9 +15,8 @@ export default function useRockets() {
         error.value = null;
 
         try {
-            const response = await fetch(`${BASE_URL}/rockets`);
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            rockets.value = await response.json();
+            await new Promise(r => setTimeout(r, 600));
+            rockets.value = rocketsList;
             fetched.value = true;
         } catch (err) {
             error.value = err.message;
@@ -40,8 +39,8 @@ export default function useRockets() {
 
     onMounted(fetchRockets);
 
-    return { 
+    return {
         rockets, isLoading, error, fetchRockets,
         formatHeight, formatMass, formatThrust
-    }
+    };
 }
