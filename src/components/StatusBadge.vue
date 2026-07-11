@@ -6,21 +6,19 @@ defineProps({
 </script>
 
 <template>
-    <span 
-        class="badge"
-        :class="{
-            'badge--success':   success === true,
-            'badge--failed':    success === false,
-            'badge--unknown':   success === null,    
-        }"
-    >
-        <span class="badge-dot">
-            {{ 
-                success === true 
-                ? 'SUCCESS' 
-                : success === false 
-                ? 'FAILED'
-                : 'UNKNOWN'
+    <span class="badge" :class="{
+        'badge--success': success === true,
+        'badge--failed': success === false,
+        'badge--unknown': success === null,
+    }">
+        <span class="badge-dot"></span>
+        <span class="badge-text">
+            {{
+                success === true
+                    ? 'SUCCESS'
+                    : success === false
+                        ? 'FAILED'
+                        : 'UNKNOWN'
             }}
         </span>
     </span>
