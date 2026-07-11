@@ -1,16 +1,13 @@
 import { ref, computed, onMounted } from "vue";
+import launchesList from "../data/launches.js";
 
-const BASE_URL = 'https://api.spacexdata.com/v4';
-
-const launches  = ref([]);
-const isLoading = ref(false);
-const error     = ref(null);
-const fetched   = ref(false);
-
-// Reactive filters
+const launches      = ref([]);
+const isLoading     = ref(false);
+const error         = ref(null);
+const fetched       = ref(false);
 const searchQuery   = ref('');
-const filterSuccess = ref('all'); // 'all' | 'true' | 'false'
-const sortOrder     = ref('desc'); // 'desc'| 'asc'
+const filterSuccess = ref('all');
+const sortOrder     = ref('desc');
 
 export default function useLaunches() {
 
@@ -20,16 +17,14 @@ export default function useLaunches() {
         error.value = null;
 
         try {
-            const response = await fetch(`${BASE_URL}/launches`);
-            if(!response.ok) throw new Error(`HTTP ${response.status}`);
-            launches.value = await response.json();
+            await new Promise(r => setTimeout(r, 800));
+            launches.value = launchesList;
             fetched.value = true;
         } catch (err) {
             error.value = err.message;
         } finally {
             isLoading.value = false;
         }
-        
     }
 
     async function fetchLaunchById(id) {
@@ -38,30 +33,24 @@ export default function useLaunches() {
         const launch        = ref(null);
 
         try {
-            const response = await fetch(`${BASE_URL}/launches/${id}`);
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            launch.value = await response.json();
+            await new Promise(r => setTimeout(r, 400));
+            launch.value = launchesList.find(l => l.id === id) ?? null;
+            if (!launch.value) throw new Error('Launch not found');
         } catch (err) {
             errorOne.value = err.message;
-        } finally { 
+        } finally {
             isLoadingOne.value = false;
         }
 
-        return { 
-            launch, 
-            isLoading: isLoadingOne, 
-            error: errorOne
-        };
+        return { launch, isLoading: isLoadingOne, error: errorOne };
     }
 
-    // Computed: apply the search + filter + order
     const filterLaunches = computed(() => {
         let result = [...launches.value];
 
-        // Filter by name
         if (searchQuery.value.trim()) {
             const query = searchQuery.value.toLowerCase();
-            result = result.filter(l => l.name.toLowerCase().include(query));
+            result = result.filter(l => l.name.toLowerCase().includes(query));
         }
 
         if (filterSuccess.value !== 'all') {
@@ -69,7 +58,6 @@ export default function useLaunches() {
             result = result.filter(l => l.success === success);
         }
 
-        // Order by date
         result.sort((a, b) => {
             const diff = new Date(a.date_utc) - new Date(b.date_utc);
             return sortOrder.value === 'desc' ? -diff : diff;
@@ -78,16 +66,12 @@ export default function useLaunches() {
         return result;
     });
 
-    const totalLaunches = computed(() => launches.value.length);
-    const successfulLaunches = computed(() => launches.value.filter(
-        l => l.success).length
-    );
-    const failedLaunches = computed(() => launches.value.filter(
-        l => l.success === false).length
-    );
+    const totalLaunches      = computed(() => launches.value.length);
+    const successfulLaunches = computed(() => launches.value.filter(l => l.success).length);
+    const failedLaunches     = computed(() => launches.value.filter(l => l.success === false).length);
 
     function formatDate(dateStr) {
-        if(!dateStr) return 'TBD';
+        if (!dateStr) return 'TBD';
         return new Date(dateStr).toLocaleDateString('en-US', {
             year: 'numeric', month: 'short', day: 'numeric'
         });
@@ -101,4 +85,3 @@ export default function useLaunches() {
         fetchLaunches, fetchLaunchById, formatDate,
     };
 }
-
