@@ -1,20 +1,21 @@
 # Launchpad — SpaceX Explorer
 
-A futuristic mission control interface built with **Vue 3 + Vite**, consuming 
-the [SpaceX REST API v4](https://github.com/r-spacex/SpaceX-API). Designed as a 
-learning project focused on **API consumption**, **composable architecture**, 
-and **Vue Router with dynamic parameters**.
+A futuristic **Mission Control** interface built with **Vue 3 + Vite**, inspired
+by real aerospace dashboards. Originally designed to consume the SpaceX REST 
+API v4, the project uses a curated local dataset of real SpaceX missions to
+guarantee availability and demonstrate the full composable architecture pattern.
 
 ---
 
 ## Features
 
-- Home dashboard with global mission statistics
-- Full launch archive with real-time search, filters, and sorting
-- Individual mission detail page with telemetry data and external links
-- Rocket registry with technical specifications and images
-- Skeleton loaders while data is fetching
-- Animated card grid with `<TransitionGroup>`
+- Home dashboard with global mission statistics and animated hero section
+- Full launch archive with real-time search, success/failure filters, and date sorting
+- Individual mission detail page with telemetry data, patch image, and external links
+- Rocket registry with technical specifications, images, and cost per launch
+- Skeleton loaders simulating real async data fetching
+- Animated card grid with Vue `<TransitionGroup>`
+- Star field background with nebula gradients via pure CSS
 - Fully responsive across desktop, tablet, and mobile
 - Respects `prefers-reduced-motion` for accessibility
 
@@ -24,60 +25,58 @@ and **Vue Router with dynamic parameters**.
 
 | Concept | Where |
 |---|---|
-| `fetch` + `async/await` in composables | `useSpaceX.js`, `useLaunches.js`, `useRockets.js` |
-| `isLoading` / `error` / `data` state pattern | All composables |
+| Composables & shared singleton state | `useLaunches.js`, `useRockets.js` |
+| `async/await` inside composables | `fetchLaunches()`, `fetchLaunchById()`, `fetchRockets()` |
+| `isLoading` / `error` / `data` pattern | All composables |
 | Module-level singleton pattern | `useLaunches.js`, `useRockets.js` |
 | `ref()` and `computed()` | All composables and pages |
-| `onMounted` lifecycle hook | `LaunchDetailView.vue` |
+| `onMounted` lifecycle hook | All composables, `LaunchDetailView.vue` |
 | Vue Router + dynamic routes `/:id` | `router/index.js`, `LaunchDetailView.vue` |
 | `useRoute` and `useRouter` | `LaunchDetailView.vue` |
 | `v-model` for real-time search | `LaunchesView.vue` |
 | `<TransitionGroup>` animations | `LaunchesView.vue` |
 | Props & component composition | All components |
-| `v-if`, `v-else-if`, `v-else` | All pages |
+| `v-if` / `v-else-if` / `v-else` | All pages |
 | `v-for` list rendering | `LaunchesView.vue`, `RocketsView.vue` |
 | Dynamic `:class` and `:style` bindings | `StatusBadge.vue`, `StatCard.vue` |
 | CSS Custom Properties (Variables) | `global.css`, all stylesheets |
 | Responsive layout with CSS Grid | All pages |
+| `backdrop-filter` glassmorphism | `Navbar.css` |
+| CSS `@keyframes` animations | `StatusBadge.css`, skeleton loaders |
 
 ---
 
-## The Core Concept: API Composables
+## The Core Concept: Singleton Composable
 
-Each composable wraps an API resource with a consistent reactive interface:
+State is declared at **module scope** — outside the composable function — so 
+every component that calls `useLaunches()` shares the exact same reactive 
+instance:
 
 ```js
-// Reactive state declared at module scope — fetched only once
+// Module-level: created once, shared across all components
 const launches  = ref([]);
 const isLoading = ref(false);
 const error     = ref(null);
 
-export function useLaunches() {
-    // Every component gets the same live data
-    // Search, filter, and sort applied via computed()
-    const filteredLaunches = computed(() => { ... });
+export default function useLaunches() {
 
-    return { launches, filteredLaunches, isLoading, error, ... };
+    // Fetches only once regardless of how many components call this
+    async function fetchLaunches() {
+        if (fetched.value) return;
+        // ...
+    }
+
+    // Filters and sorts reactively via computed — no re-fetching needed
+    const filterLaunches = computed(() => {
+        // search + filter + sort applied here
+    });
+
+    return { launches, filterLaunches, isLoading, error, ... };
 }
 ```
 
-The singleton pattern means the API is called **once**, regardless of how many 
-components or pages consume the composable. Filters and search update 
-`filteredLaunches` reactively with zero re-fetching.
-
----
-
-## API Reference
-
-This project uses the **SpaceX REST API v4** — free, public, no API key required.
-
-| Endpoint | Used in |
-|---|---|
-| `GET /launches` | `useLaunches.js` |
-| `GET /launches/:id` | `useLaunches.js` → `LaunchDetailView` |
-| `GET /rockets` | `useRockets.js` |
-
-Base URL: `https://api.spacexdata.com/v4`
+`LaunchesView`, `HomeView`, and `LaunchDetailView` all consume the same 
+composable and stay in sync automatically — no prop drilling, no Vuex, no Pinia.
 
 ---
 
@@ -110,8 +109,6 @@ npm run dev
 npm run build
 ```
 
-> No API key required. The SpaceX API is fully public and free to use.
-
 ---
 
 ## Tech Stack
@@ -119,11 +116,10 @@ npm run build
 - [Vue 3](https://vuejs.org/) — Composition API + `<script setup>`
 - [Vite](https://vitejs.dev/) — Build tool and dev server
 - [Vue Router 4](https://router.vuejs.org/) — Client-side routing with dynamic parameters
-- [SpaceX REST API v4](https://github.com/r-spacex/SpaceX-API) — Public space mission data
-- Vanilla CSS — No UI framework, all custom styles with CSS variables
+- Vanilla CSS — No UI framework, custom design system with CSS variables
 
 ---
 
 ## License
 
-[MIT](./LICENSE) © 2026 Cristian Camilo
+[MIT](./LICENSE) © 2026
